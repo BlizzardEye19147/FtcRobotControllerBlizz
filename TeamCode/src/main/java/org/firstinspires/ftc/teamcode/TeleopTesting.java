@@ -60,7 +60,7 @@ public class TeleopTesting extends OpMode {
     DcMotor mbl;
     DcMotor mbr;
 
-    DcMotor intake;
+//    DcMotor intake;
 
     // This declares the IMU needed to get the current direction the robot is facing
     IMU imu;
@@ -71,9 +71,9 @@ public class TeleopTesting extends OpMode {
         mfr = hardwareMap.get(DcMotor.class, "mfr");
         mbl = hardwareMap.get(DcMotor.class, "mbl");
         mbr = hardwareMap.get(DcMotor.class, "mbr");
-        intake = hardwareMap.get(DcMotor.class, "intake");;
+//        intake = hardwareMap.get(DcMotor.class, "intake");;
 
-        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
+//        intake.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.FLOAT);
 
         // We set the left motors in reverse which is needed for drive trains where the left
         // motors are opposite to the right ones.
@@ -91,7 +91,7 @@ public class TeleopTesting extends OpMode {
         imu = hardwareMap.get(IMU.class, "imu");
         // This needs to be changed to match the orientation on your robot
         RevHubOrientationOnRobot.LogoFacingDirection logoDirection =
-                RevHubOrientationOnRobot.LogoFacingDirection.RIGHT;
+                RevHubOrientationOnRobot.LogoFacingDirection.LEFT;
         RevHubOrientationOnRobot.UsbFacingDirection usbDirection =
                 RevHubOrientationOnRobot.UsbFacingDirection.UP;
 
@@ -115,7 +115,7 @@ public class TeleopTesting extends OpMode {
         // If you press the left bumper, you get a drive from the point of view of the robot
         // (much like driving an RC vehicle)
 
-        drive(-gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
+        drive(gamepad1.left_stick_y, gamepad1.left_stick_x, gamepad1.right_stick_x);
     }
 
 ////         This routine drives the robot field relative
@@ -140,10 +140,10 @@ public class TeleopTesting extends OpMode {
         public void drive ( double forward, double right, double rotate){
             // This calculates the power needed for each wheel based on the amount of forward,
             // strafe right, and rotate
-            double frontLeftPower = forward - right + rotate;
-            double frontRightPower = forward + right - rotate;
-            double backRightPower = forward - right - rotate;
-            double backLeftPower = forward + right + rotate;
+            double frontLeftPower = forward + right - rotate;
+            double frontRightPower = forward - right + rotate;
+            double backRightPower = forward + right + rotate;
+            double backLeftPower = forward - right - rotate;
             double intakePower = gamepad1.right_trigger - gamepad1.left_trigger;
 
             double maxPower = 0.8;
@@ -164,6 +164,6 @@ public class TeleopTesting extends OpMode {
             mfr.setPower(maxSpeed * (frontRightPower / maxPower));
             mbl.setPower(maxSpeed * (backLeftPower / maxPower));
             mbr.setPower(maxSpeed * (backRightPower / maxPower));
-            intake.setPower(maxSpeed * (intakePower / maxPower));
+//            intake.setPower(maxSpeed * (intakePower / maxPower));
         }
     }
